@@ -1,0 +1,158 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  properties    Property[]
+  contacts      Contact[]
+  announcements Announcement[]
+  blogs         Blog[]
+
+  @@map("users")
+}
+
+model Property {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  price       Float
+  bedrooms    Int
+  bathrooms   Int
+  area        Float? // in square feet
+  propertyType PropertyType
+  status      PropertyStatus @default(AVAILABLE)
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  country     String @default("US")
+  latitude    Float?
+  longitude   Float?
+  images      String[] // Array of image URLs
+  features    String[] // Array of property features
+  yearBuilt   Int?
+  parking     Int?
+  garage      Boolean @default(false)
+  pool        Boolean @default(false)
+  garden      Boolean @default(false)
+  furnished   Boolean @default(false)
+  petFriendly Boolean @default(false)
+  removed     Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contacts Contact[]
+
+  @@map("properties")
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String?
+  propertyId String?
+  userId    String?
+  createdAt DateTime @default(now())
+
+  // Relations
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("contacts")
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  type        AnnouncementType @default(GENERAL)
+  isActive    Boolean  @default(true)
+  priority    Int      @default(0) // Higher number = higher priority
+  startDate   DateTime?
+  endDate     DateTime?
+  removed     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("announcements")
+}
+
+model Blog {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String
+  featuredImage String?
+  tags        String[]
+  isPublished Boolean  @default(false)
+  publishedAt DateTime?
+  removed     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("blogs")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PropertyType {
+  HOUSE
+  APARTMENT
+  CONDO
+  TOWNHOUSE
+  STUDIO
+  LOFT
+  VILLA
+  PENTHOUSE
+  OTHER
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  SOLD
+  RENTED
+  PENDING
+  WITHDRAWN
+}
+
+enum AnnouncementType {
+  GENERAL
+  MAINTENANCE
+  PROMOTION
+  URGENT
+  SYSTEM
+}
