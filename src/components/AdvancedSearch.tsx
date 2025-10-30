@@ -385,10 +385,10 @@ export default function AdvancedSearch({ onSearch, isLoading = false, initialFil
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="btn-primary"
+                  className="btn-primary flex items-center justify-center"
                 >
                   <Search className="h-5 w-5 mr-2" />
-                  {isLoading ? 'Searching...' : 'Search Properties'}
+                  {isLoading ? 'Searching...' : 'Search'}
                 </button>
               </div>
             </div>
