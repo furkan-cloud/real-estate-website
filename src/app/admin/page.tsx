@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import HeaderNav from '@/components/HeaderNav'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Home, Plus, Edit, Trash2, Eye, LogOut, X, Bell, Settings } from 'lucide-react'
@@ -336,28 +337,24 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <Home className="h-8 w-8 text-primary-600" />
-              <span className="ml-2 text-xl font-bold text-gray-900">RealEstate Admin</span>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Link href="/" className="text-gray-700 hover:text-primary-600 font-medium">
-                View Site
-              </Link>
-              <button 
-                onClick={handleLogout}
-                className="flex items-center text-gray-700 hover:text-red-600 font-medium"
-              >
-                <LogOut className="h-4 w-4 mr-1" />
-                Logout
-              </button>
-            </div>
+      <HeaderNav />
+      <div className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+          <h1 className="text-xl font-semibold text-gray-900">Admin Dashboard</h1>
+          <div className="flex items-center space-x-4">
+            <Link href="/" className="text-gray-700 hover:text-primary-600 font-medium">
+              View Site
+            </Link>
+            <button 
+              onClick={handleLogout}
+              className="flex items-center text-gray-700 hover:text-red-600 font-medium"
+            >
+              <LogOut className="h-4 w-4 mr-1" />
+              Logout
+            </button>
           </div>
         </div>
-      </header>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">

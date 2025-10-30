@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { Home, Search, Phone, User, ChevronLeft, ChevronRight, Bell, Calendar } from 'lucide-react'
+import HeaderNav from '@/components/HeaderNav'
 import AdvancedSearch, { SearchFilters } from '@/components/AdvancedSearch'
 
 interface Property {
@@ -90,39 +91,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <Home className="h-8 w-8 text-primary-600" />
-              <span className="ml-2 text-xl font-bold text-gray-900">RealEstate</span>
-            </div>
-            <nav className="hidden md:flex space-x-8">
-              <Link href="/" className="text-gray-700 hover:text-primary-600 font-medium">
-                Home
-              </Link>
-              <Link href="/properties" className="text-gray-700 hover:text-primary-600 font-medium">
-                Properties
-              </Link>
-              <Link href="/announcements" className="text-gray-700 hover:text-primary-600 font-medium">
-                Announcements
-              </Link>
-              <Link href="/about" className="text-gray-700 hover:text-primary-600 font-medium">
-                About
-              </Link>
-              <Link href="/blog" className="text-gray-700 hover:text-primary-600 font-medium">
-                Blog
-              </Link>
-              <Link href="/contact" className="text-gray-700 hover:text-primary-600 font-medium">
-                Contact
-              </Link>
-              <Link href="/admin" className="text-gray-700 hover:text-primary-600 font-medium">
-                Admin
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <HeaderNav />
 
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white">
