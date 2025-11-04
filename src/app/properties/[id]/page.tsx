@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import HeaderNav from '@/components/HeaderNav'
 import { useState, useEffect } from 'react'
+import Script from 'next/script'
 import { Home, ArrowLeft, ChevronLeft, ChevronRight, MapPin, Calendar, User, Phone, Mail, Bed, Bath, Square, Car, Waves, TreePine, Home as HomeIcon, PawPrint } from 'lucide-react'
 import ShareButton from '@/components/ShareButton'
 
@@ -120,6 +121,69 @@ export default function PropertyDetailPage({ params }: PropertyPageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* RealEstateListing JSON-LD Structured Data */}
+      {property && (
+        <>
+          <Script
+            id="ld-realestate-property"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'RealEstateListing',
+                name: property.title,
+                description: property.description,
+                image: property.images && property.images.length > 0 ? property.images : undefined,
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: property.address,
+                  addressLocality: property.city,
+                  addressRegion: property.state,
+                  postalCode: property.zipCode,
+                  addressCountry: property.country,
+                },
+                price: property.price,
+                priceCurrency: 'USD',
+                numberOfRooms: property.bedrooms,
+                numberOfBathroomsTotal: property.bathrooms,
+                floorSize: {
+                  '@type': 'QuantitativeValue',
+                  value: property.area,
+                  unitCode: 'SQM',
+                },
+                yearBuilt: property.yearBuilt,
+                amenityFeature: [
+                  ...(property.garage ? [{ '@type': 'LocationFeatureSpecification', name: 'Garage', value: true }] : []),
+                  ...(property.pool ? [{ '@type': 'LocationFeatureSpecification', name: 'Pool', value: true }] : []),
+                  ...(property.garden ? [{ '@type': 'LocationFeatureSpecification', name: 'Garden', value: true }] : []),
+                  ...(property.furnished ? [{ '@type': 'LocationFeatureSpecification', name: 'Furnished', value: true }] : []),
+                  ...(property.petFriendly ? [{ '@type': 'LocationFeatureSpecification', name: 'Pet Friendly', value: true }] : []),
+                ],
+                url: typeof window !== 'undefined' ? `${window.location.origin}/properties/${property.id}` : '',
+                datePosted: property.createdAt,
+              }),
+            }}
+          />
+          <Script
+            id="ld-breadcrumb-property-detail"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: typeof window !== 'undefined' ? `${window.location.origin}/` : '/' },
+                  { '@type': 'ListItem', position: 2, name: 'Properties', item: typeof window !== 'undefined' ? `${window.location.origin}/properties` : '/properties' },
+                  { '@type': 'ListItem', position: 3, name: property.title, item: typeof window !== 'undefined' ? `${window.location.origin}/properties/${property.id}` : `/properties/${property.id}` },
+                ],
+              }),
+            }}
+          />
+        </>
+      )}
+
       {/* Header */}
       <HeaderNav />
 

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import HeaderNav from '@/components/HeaderNav'
 import { useState, useEffect } from 'react'
+import Script from 'next/script'
 import { Home, Calendar, User, Tag, ArrowLeft, Clock, Share2, BookOpen } from 'lucide-react'
 import ShareButton from '@/components/ShareButton'
 
@@ -78,6 +79,59 @@ export default function BlogDetailPage({ params }: BlogPageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Article JSON-LD Structured Data */}
+      {blog && (
+        <>
+          <Script
+            id="ld-article-blog"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: blog.title,
+                description: blog.excerpt || blog.content.slice(0, 160),
+                image: blog.featuredImage || undefined,
+                datePublished: blog.publishedAt,
+                dateModified: blog.updatedAt,
+                author: {
+                  '@type': 'Person',
+                  name: blog.user.name || 'Admin',
+                  email: blog.user.email,
+                },
+                publisher: {
+                  '@type': 'Organization',
+                  name: 'RealEstate',
+                  url: typeof window !== 'undefined' ? window.location.origin : '',
+                },
+                mainEntityOfPage: {
+                  '@type': 'WebPage',
+                  '@id': typeof window !== 'undefined' ? `${window.location.origin}/blog/${blog.slug}` : '',
+                },
+                keywords: blog.tags.join(', '),
+              }),
+            }}
+          />
+          <Script
+            id="ld-breadcrumb-blog-detail"
+            type="application/ld+json"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: typeof window !== 'undefined' ? `${window.location.origin}/` : '/' },
+                  { '@type': 'ListItem', position: 2, name: 'Blog', item: typeof window !== 'undefined' ? `${window.location.origin}/blog` : '/blog' },
+                  { '@type': 'ListItem', position: 3, name: blog.title, item: typeof window !== 'undefined' ? `${window.location.origin}/blog/${blog.slug}` : `/blog/${blog.slug}` },
+                ],
+              }),
+            }}
+          />
+        </>
+      )}
+
       {/* Header */}
       <HeaderNav />
 
