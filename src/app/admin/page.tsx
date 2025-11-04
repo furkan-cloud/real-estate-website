@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import HeaderNav from '@/components/HeaderNav'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -8,6 +9,22 @@ import { Home, Plus, Edit, Trash2, Eye, LogOut, X, Bell, Settings } from 'lucide
 import PropertyForm, { PropertyFormData } from '@/components/PropertyForm'
 import AnnouncementForm, { AnnouncementFormData } from '@/components/AnnouncementForm'
 import BlogForm, { BlogFormData } from '@/components/BlogForm'
+
+export const metadata: Metadata = {
+  title: 'Admin Dashboard',
+  description: 'Admin dashboard for managing properties, announcements, and blog posts.',
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+      'max-image-preview': 'none',
+      'max-snippet': 0,
+      'max-video-preview': 0,
+    },
+  },
+}
 
 interface Property {
   id: string
